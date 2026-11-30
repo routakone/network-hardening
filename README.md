@@ -21,7 +21,9 @@ makepkg --install --syncdeps
 ```
 
 The network is not started unless network-hardening-check passes. It expects
-systemd-resolved with /etc/resolv.conf linked to its stub:
+the input chain of the `inet filter` table to have policy drop, as in the
+stock /etc/nftables.conf, and systemd-resolved with /etc/resolv.conf linked to
+its stub:
 
 ```
 systemctl enable systemd-resolved.service

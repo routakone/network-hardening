@@ -21,7 +21,11 @@ if [ "$accept_redirects" != 0 ]; then
   err "sysctls not applied"
 fi
 
-# TODO check policy drop
+# The package only adds to the inet filter table of /etc/nftables.conf, which
+# has to do the actual blocking.
+if ! /usr/bin/nft list chain inet filter input 2>/dev/null | grep -q 'policy drop'; then
+  err 'nftables: inet filter input chain missing or its policy is not drop'
+fi
 
 if ! grep -q '^nameserver 127.0.0.' /etc/resolv.conf; then
   err '/etc/resolv.conf: missing nameserver 127.0.0.'
