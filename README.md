@@ -20,6 +20,14 @@ Copy aur/PKGBUILD to repo root dir.
 makepkg --install --syncdeps
 ```
 
+The network is not started unless network-hardening-check passes. It expects
+systemd-resolved with /etc/resolv.conf linked to its stub:
+
+```
+systemctl enable systemd-resolved.service
+ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+```
+
 Afterwards you should configure /etc/nftables.conf and enable nftables.service.
 Make sure the following is in your nftables conf:
 ```
