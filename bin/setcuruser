@@ -1,9 +1,12 @@
 #!/bin/sh
 set -eu
 
-# Set user back to the one who called sudo
+# Set user back to the one who called sudo, and hide sudo's variables from the
+# program.
 
 # warning: insecure path
 
 user=$SUDO_USER
-exec /usr/bin/setpriv --regid "$user" --reuid "$user" --keep-groups -- "$@"
+exec /usr/bin/setpriv --regid "$user" --reuid "$user" --keep-groups -- \
+  /usr/bin/env -u SUDO_COMMAND -u SUDO_GID -u SUDO_HOME -u SUDO_TTY \
+  -u SUDO_UID -u SUDO_USER -- "$@"
