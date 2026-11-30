@@ -7,6 +7,7 @@ set -eu
 # warning: insecure path
 
 user=$SUDO_USER
-exec /usr/bin/setpriv --regid "$user" --reuid "$user" --keep-groups -- \
+group=$SUDO_GID
+exec /usr/bin/setpriv --regid "$group" --reuid "$user" --keep-groups -- \
   /usr/bin/env -u SUDO_COMMAND -u SUDO_GID -u SUDO_HOME -u SUDO_TTY \
   -u SUDO_UID -u SUDO_USER -- "$@"
