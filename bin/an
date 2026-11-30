@@ -4,7 +4,9 @@ set -eu
 # Allow internet access for a program. Changes back to the default net
 # namespace.
 
-if [[ ${1:-} != --force ]]; then
+if [[ ${1:-} = --force ]]; then
+  shift
+else
   for d in /etc/netns/*; do
     [[ -d $d ]] || continue
     for f in "$d"/*; do
