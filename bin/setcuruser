@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash -p
 set -eu
 
 # Set user back to the one who called sudo, and hide sudo's variables from the
