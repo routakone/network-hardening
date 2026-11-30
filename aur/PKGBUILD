@@ -49,7 +49,7 @@ package() {
   mkdir -p "$pkgdir"/usr/bin
   install -D -m755 bin/* "$pkgdir"/usr/bin/
 
-  mkdir -m 700 "$pkgdir"/etc/sudoers.d
+  mkdir -m 750 "$pkgdir"/etc/sudoers.d
   install -m600 sudoers.d/* "$pkgdir"/etc/sudoers.d/
 
   mkdir -p "$pkgdir"/etc/nftables
