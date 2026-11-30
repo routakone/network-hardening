@@ -1,5 +1,17 @@
 Network hardening configs
 
+# Tools
+
+Members of the `users` group can run these without a password:
+
+- `nj <command>` runs the command in a new network namespace that has only the
+  loopback interface.
+- `an <command>` runs the command in the host's network namespace, for use
+  inside `nj`.
+
+`nj` is a default, not a sandbox: the program it starts can get the network
+back by calling `an` itself.
+
 # Install
 
 Copy aur/PKGBUILD to repo root dir.
