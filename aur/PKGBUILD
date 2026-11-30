@@ -33,6 +33,9 @@ package() {
   mkdir -p "$pkgdir"/usr/lib/sysctl.d
   install -m644 sysctls.conf "$pkgdir"/usr/lib/sysctl.d/80-network-hardening.conf
 
+  mkdir -p "$pkgdir"/usr/lib/systemd/networkd.conf.d
+  install -m644 networkd-privacy.conf "$pkgdir"/usr/lib/systemd/networkd.conf.d/80-network-hardening.conf
+
   mkdir -p "$pkgdir"/etc/systemd/resolved.conf.d
   install -m644 resolved-dnssec.conf "$pkgdir"/etc/systemd/resolved.conf.d/dnssec.conf
 
