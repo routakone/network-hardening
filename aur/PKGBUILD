@@ -39,12 +39,16 @@ package() {
   mkdir -p "$pkgdir"/etc/systemd/resolved.conf.d
   install -m644 resolved-dnssec.conf "$pkgdir"/etc/systemd/resolved.conf.d/dnssec.conf
 
-  mkdir -p "$pkgdir"/usr/lib/systemd/system/systemd-networkd.service.requires
-  # Don't start the internet if the firewall fails
-  ln -s /usr/lib/systemd/system/nftables.service "$pkgdir"/usr/lib/systemd/system/systemd-networkd.service.requires
+  install -Dm644 -t "$pkgdir"/usr/lib/systemd/system network-hardening-check.service
 
-  install -m644 network-hardening-check.service "$pkgdir"/usr/lib/systemd/system/
-  ln -s /usr/lib/systemd/system/network-hardening-check.service "$pkgdir"/usr/lib/systemd/system/systemd-networkd.service.requires
+  # Don't start the internet if the firewall fails. NetworkManager is covered
+  # too in case it is installed next to networkd.
+  local unit
+  for unit in systemd-networkd NetworkManager; do
+    mkdir -p "$pkgdir"/usr/lib/systemd/system/$unit.service.requires
+    ln -s /usr/lib/systemd/system/nftables.service "$pkgdir"/usr/lib/systemd/system/$unit.service.requires
+    ln -s /usr/lib/systemd/system/network-hardening-check.service "$pkgdir"/usr/lib/systemd/system/$unit.service.requires
+  done
 
   mkdir -p "$pkgdir/usr/lib/$pkgname"
   install -D -m755 lib/* "$pkgdir/usr/lib/$pkgname/"

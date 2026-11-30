@@ -2,7 +2,7 @@
 After=nftables.service systemd-resolved.service
 # Requires= alone does not order: without this the check runs in parallel and
 # its failure does not stop the network from starting.
-Before=systemd-networkd.service
+Before=systemd-networkd.service NetworkManager.service
 
 [Service]
 Type=oneshot
