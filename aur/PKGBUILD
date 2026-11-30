@@ -12,7 +12,7 @@ depends=(
 makedepends=(
     git
 )
-license=('Apache')
+license=('Apache-2.0')
 url="https://github.com/user827/network-hardening.git"
 #source=("$pkgname::git+$url?signed")
 source=("$pkgname::git+file://$PWD?signed")
