@@ -36,8 +36,8 @@ package() {
   mkdir -p "$pkgdir"/usr/lib/systemd/networkd.conf.d
   install -m644 networkd-privacy.conf "$pkgdir"/usr/lib/systemd/networkd.conf.d/80-network-hardening.conf
 
-  mkdir -p "$pkgdir"/etc/systemd/resolved.conf.d
-  install -m644 resolved-dnssec.conf "$pkgdir"/etc/systemd/resolved.conf.d/dnssec.conf
+  mkdir -p "$pkgdir"/usr/lib/systemd/resolved.conf.d
+  install -m644 resolved-dnssec.conf "$pkgdir"/usr/lib/systemd/resolved.conf.d/80-network-hardening.conf
 
   install -Dm644 -t "$pkgdir"/usr/lib/systemd/system network-hardening-check.service
 
@@ -56,7 +56,7 @@ package() {
   mkdir -p "$pkgdir"/usr/bin
   install -D -m755 bin/* "$pkgdir"/usr/bin/
 
-  mkdir -m 750 "$pkgdir"/etc/sudoers.d
+  install -d -m750 "$pkgdir"/etc/sudoers.d
   install -m600 sudoers.d/* "$pkgdir"/etc/sudoers.d/
 
   mkdir -p "$pkgdir"/etc/nftables
