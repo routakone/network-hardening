@@ -4,7 +4,7 @@ Cmnd_Alias AN = /usr/bin/nsenter -t 1 -n /usr/bin/setcuruser *
 # The caller's environment is kept, so the scripts these run as root must not
 # be steered by it. sudo removes the known dangerous variables; the scripts use
 # "bash -p" and full paths on top of that.
-Defaults!MYNETJAIL, AN, /usr/bin/nohidepid, /usr/bin/hidepid !env_reset, !secure_path, !requiretty, closefrom_override, !use_pty, !pam_session, !set_logname, preserve_groups, closefrom=9000
+Defaults!MYNETJAIL, AN !env_reset, !secure_path, !requiretty, closefrom_override, !use_pty, !pam_session, !set_logname, preserve_groups, closefrom=9000
 
 %users ALL=(root) NOPASSWD: AN
 %users ALL=(root) NOPASSWD: MYNETJAIL

@@ -4,6 +4,6 @@ set -eu
 # WARNING: insecure path
 
 /usr/bin/ip link set lo up
-# NOTE assume sudo has not cleared the env
-# recomended: Defaults!/usr/bin/mynetjail !env_reset, !secure_path, !requiretty, closefrom_override, !use_pty
+# NOTE assumes sudo has not cleared the env; see the Defaults line in
+# /etc/sudoers.d/30-network-hardening
 exec /usr/bin/setcuruser "$@"
