@@ -14,8 +14,6 @@ back by calling `an` itself.
 
 # Install
 
-Copy aur/PKGBUILD to repo root dir.
-
 ```
 makepkg --install --syncdeps
 ```

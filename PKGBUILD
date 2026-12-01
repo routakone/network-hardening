@@ -1,7 +1,8 @@
 # Maintainer: me
 
 pkgname=network-hardening
-pkgver=1.0.0.r9.g639c2c8
+# Taken from the checkout. With no pkgver() makepkg leaves this file alone
+pkgver=$(git describe | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g')
 pkgrel=1
 pkgdesc='Network hardening'
 arch=('any')
@@ -14,15 +15,9 @@ makedepends=(
 )
 license=('Apache-2.0')
 url="https://github.com/user827/network-hardening.git"
-#source=("$pkgname::git+$url?signed")
-source=("$pkgname::git+file://$PWD?signed")
+source=("$pkgname::git+file://$PWD#commit=$(git rev-parse HEAD)?signed")
 validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # user827
 sha256sums=(SKIP)
-
-pkgver() {
-  cd "$pkgname"
-  git describe | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
-}
 
 package() {
   cd "$pkgname"
