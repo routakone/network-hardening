@@ -31,6 +31,9 @@ package() {
   mkdir -p "$pkgdir"/usr/lib/systemd/networkd.conf.d
   install -m644 networkd-privacy.conf "$pkgdir"/usr/lib/systemd/networkd.conf.d/80-network-hardening.conf
 
+  mkdir -p "$pkgdir"/usr/lib/NetworkManager/conf.d
+  install -m644 networkmanager.conf "$pkgdir"/usr/lib/NetworkManager/conf.d/80-network-hardening.conf
+
   mkdir -p "$pkgdir"/usr/lib/systemd/resolved.conf.d
   install -m644 resolved-dnssec.conf "$pkgdir"/usr/lib/systemd/resolved.conf.d/80-network-hardening.conf
 
