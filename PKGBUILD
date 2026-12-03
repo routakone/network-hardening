@@ -14,9 +14,9 @@ makedepends=(
     git
 )
 license=('Apache-2.0')
-url="https://github.com/user827/network-hardening.git"
+url="https://github.com/routakone/network-hardening.git"
 source=("$pkgname::git+file://$PWD#commit=$(git rev-parse HEAD)?signed")
-validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # user827
+validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # routakone
 sha256sums=(SKIP)
 
 package() {
