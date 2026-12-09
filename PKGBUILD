@@ -35,7 +35,7 @@ package() {
   install -m644 networkmanager.conf "$pkgdir"/usr/lib/NetworkManager/conf.d/80-network-hardening.conf
 
   mkdir -p "$pkgdir"/usr/lib/systemd/resolved.conf.d
-  install -m644 resolved-dnssec.conf "$pkgdir"/usr/lib/systemd/resolved.conf.d/80-network-hardening.conf
+  install -m644 resolved.conf "$pkgdir"/usr/lib/systemd/resolved.conf.d/80-network-hardening.conf
 
   install -Dm644 -t "$pkgdir"/usr/lib/systemd/system network-hardening-check.service
 
